@@ -1,4 +1,4 @@
 mod hardware;
 fn main() {
-    hardware::system::show_gpu_info();
+    hardware::system::return_gpu_stats();
 }

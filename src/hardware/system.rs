@@ -1,19 +1,16 @@
 // gpu information
 
-use gfxinfo::active_gpu;
+use gpu_info::os::GpuMemInfo;
 
-pub fn show_gpu_info() {
-    let gpu = active_gpu().expect("no active GPU found");
-    let info = gpu.info();
+// returns gpu information for the system to use
+pub fn gpu_memory() -> Option<GpuMemInfo> {
+    gpu_info::os::query()
+}
 
-    println!("GPU vendor: {}", gpu.vendor());
-    println!("GPU model: {}", gpu.model());
-    println!("GPU family: {}", gpu.family());
-    println!("GPU device ID: {}", gpu.device_id());
-
-    // And with `gpu_info` feature enabled
-    println!("Total VRAM: {} bytes", info.total_vram());
-    println!("Used VRAM: {} bytes", info.used_vram());
-    println!("Load: {}%", info.load_pct());
-    println!("Temperature: {} C", info.temperature() / 1000);
+// prints gpu information
+pub fn return_gpu_stats() {
+    match gpu_info::stats::query() {
+        Some(stats) => println!("GPU stats: {:?}", stats),
+        None => println!("No GPU stats available using gpu-info crate"),
+    }
 }

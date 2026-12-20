@@ -1,0 +1,2 @@
+[alias]
+gpu-test = "test -- --include-ignored --nocapture"
